@@ -1,0 +1,7 @@
+-- SQL*Plus session setup for the performance demo
+SET SQLBLANKLINES ON
+SET LINESIZE 200
+SET PAGESIZE 50
+SET TIMING ON
+SET AUTOTRACE ON
+COLUMN category FORMAT A20

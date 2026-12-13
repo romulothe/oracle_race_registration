@@ -1,0 +1,33 @@
+SQL> SELECT DBMS_SQLTUNE.REPORT_TUNING_TASK('race_demo_tuning_large') FROM dual;
+GENERAL INFORMATION SECTION                                                                                                                                                                             
+-------------------------------------------------------------------------------                                                                                                                         
+Tuning Task Name   : race_demo_tuning_large                                                                                                                                                             
+Tuning Task Owner  : RACE_APP                                                                                                                                                                           
+Workload Type      : Single SQL Statement                                                                                                                                                               
+Scope              : COMPREHENSIVE                                                                                                                                                                      
+Time Limit(seconds): 120                                                                                                                                                                                
+Completion Status  : COMPLETED                                                                                                                                                                          
+Started at         : 12/12/2026 18:39:21                                                                                                                                                                
+Completed at       : 12/12/2026 18:39:31                                                                                                                                                                
+                                                                                                                                                                                                        
+-------------------------------------------------------------------------------                                                                                                                         
+Schema Name: RACE_APP                                                                                                                                                                                   
+SQL ID     : 9nyqycqv5cud7                                                                                                                                                                              
+SQL Text   : SELECT cat.name AS category, COUNT(*) AS total_registrations                                                                                                                               
+                                     FROM registrations reg                                                                                                                                             
+                                     INNER JOIN runners run ON reg.runner_id                                                                                                                            
+             = run.runner_id                                                                                                                                                                            
+                                     INNER JOIN categories cat ON                                                                                                                                       
+             reg.category_id = cat.category_id                                                                                                                                                          
+                                     WHERE reg.status = 'CONFIRMED' AND                                                                                                                                 
+             run.city = 'Teresina'                                                                                                                                                                      
+                                     GROUP BY cat.name                                                                                                                                                  
+                                     ORDER BY total_registrations DESC                                                                                                                                  
+                                                                                                                                                                                                        
+-------------------------------------------------------------------------------                                                                                                                         
+There are no recommendations to improve the statement.                                                                                                                                                  
+                                                                                                                                                                                                        
+-------------------------------------------------------------------------------                                                                                                                         
+                                                                                                                                                                                                        
+
+SQL> SPOOL OFF

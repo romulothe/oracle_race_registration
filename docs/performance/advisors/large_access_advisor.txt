@@ -1,0 +1,24 @@
+SQL> SELECT DBMS_ADVISOR.GET_TASK_SCRIPT('race_access_task_large') FROM dual;
+Rem  SQL Access Advisor: Version 19.0.0.0.0 - Production                                                                                                                                                
+Rem                                                                                                                                                                                                     
+Rem  Username:        RACE_APP                                                                                                                                                                          
+Rem  Task:            race_access_task_large                                                                                                                                                            
+Rem  Execution date:                                                                                                                                                                                    
+Rem                                                                                                                                                                                                     
+                                                                                                                                                                                                        
+CREATE MATERIALIZED VIEW "RACE_APP"."MV$$_01050000"                                                                                                                                                     
+    REFRESH FORCE WITH ROWID                                                                                                                                                                            
+    ENABLE QUERY REWRITE                                                                                                                                                                                
+    AS SELECT CAT.NAME AS CATEGORY, COUNT(*) AS TOTAL_REGISTRATIONS FROM REGISTRATIONS                                                                                                                  
+       REG INNER JOIN RUNNERS RUN ON REG.RUNNER_ID = RUN.RUNNER_ID INNER JOIN                                                                                                                           
+       CATEGORIES CAT ON REG.CATEGORY_ID = CAT.CATEGORY_ID WHERE REG.STATUS =                                                                                                                           
+       'CONFIRMED' AND RUN.CITY = 'Teresina' GROUP BY CAT.NAME;                                                                                                                                         
+                                                                                                                                                                                                        
+begin                                                                                                                                                                                                   
+  dbms_stats.gather_table_stats('"RACE_APP"','"MV$$_01050000"',NULL,dbms_stats.auto_sample_size);                                                                                                       
+end;                                                                                                                                                                                                    
+/                                                                                                                                                                                                       
+                                                                                                                                                                                                        
+                                                                                                                                                                                                        
+
+SQL> SPOOL OFF
